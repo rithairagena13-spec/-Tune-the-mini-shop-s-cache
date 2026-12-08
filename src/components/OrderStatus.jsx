@@ -6,8 +6,7 @@ import {
   Package,
   Truck,
 } from "lucide-react";
-import { getOrderStatus } from "../api/orders";
-import { queryKeys } from "../lib/queryKeys";
+import { orderQueries } from "../lib/queryOptions";
 
 const statusIcons = {
   processing: Clock3,
@@ -17,14 +16,9 @@ const statusIcons = {
 };
 
 export default function OrderStatus({ orderId = 1048 }) {
-  const { data, isPending, isError, error } = useQuery({
-    queryKey: queryKeys.orders.status(orderId),
-    queryFn: () => getOrderStatus(orderId),
-    refetchInterval: (query) =>
-      query.state.data?.status === "delivered" ? false : 5000,
-    refetchIntervalInBackground: false,
-    staleTime: 0,
-  });
+  const { data, isPending, isError, error } = useQuery(
+    orderQueries.status(orderId)
+  );
 
   if (isPending) {
     return (
