@@ -1,7 +1,18 @@
 
 const BASE_URL = "https://dummyjson.com/products";
+const STORAGE_KEY = "maisonmarket-favorites";
 
-export const favoriteOverrides = new Map();
+function loadFavorites() {
+  try {
+    return new Map(
+      JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
+    );
+  } catch {
+    return new Map();
+  }
+}
+
+export const favoriteOverrides = loadFavorites();
 
 export async function updateFavorite(productId, isFavorite) {
   const response = await fetch(`${BASE_URL}/${productId}`, {
@@ -19,6 +30,11 @@ export async function updateFavorite(productId, isFavorite) {
   const product = await response.json();
 
   favoriteOverrides.set(productId, isFavorite);
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify([...favoriteOverrides])
+  );
 
   return {
     ...product,
