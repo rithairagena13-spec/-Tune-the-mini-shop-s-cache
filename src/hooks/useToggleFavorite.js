@@ -16,7 +16,7 @@ export default function useToggleFavorite() {
           queryKey: queryKeys.products.lists(),
         }),
         queryClient.cancelQueries({
-          queryKey: queryKeys.products.details(),
+          queryKey: queryKeys.products.detail(productId),
         }),
       ]);
 
@@ -24,9 +24,9 @@ export default function useToggleFavorite() {
         queryKey: queryKeys.products.lists(),
       });
 
-      const previousDetails = queryClient.getQueriesData({
-        queryKey: queryKeys.products.details(),
-      });
+      const previousDetail = queryClient.getQueryData(
+        queryKeys.products.detail(productId)
+      );
 
       queryClient.setQueriesData(
         { queryKey: queryKeys.products.lists() },
@@ -44,15 +44,13 @@ export default function useToggleFavorite() {
         }
       );
 
-      queryClient.setQueriesData(
-        { queryKey: queryKeys.products.details() },
+      queryClient.setQueryData(
+        queryKeys.products.detail(productId),
         (oldData) =>
-          oldData?.id === productId
-            ? { ...oldData, isFavorite }
-            : oldData
+          oldData ? { ...oldData, isFavorite } : oldData
       );
 
-      return { previousLists, previousDetails };
+      return { previousLists, previousDetail, productId };
     },
 
     onError: (_error, _variables, context) => {
@@ -60,18 +58,21 @@ export default function useToggleFavorite() {
         queryClient.setQueryData(key, data);
       });
 
-      context?.previousDetails?.forEach(([key, data]) => {
-        queryClient.setQueryData(key, data);
-      });
+      if (context?.previousDetail) {
+        queryClient.setQueryData(
+          queryKeys.products.detail(context.productId),
+          context.previousDetail
+        );
+      }
     },
 
-    onSettled: async () => {
+    onSettled: async (_data, _error, variables) => {
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: queryKeys.products.lists(),
         }),
         queryClient.invalidateQueries({
-          queryKey: queryKeys.products.details(),
+          queryKey: queryKeys.products.detail(variables.productId),
         }),
       ]);
     },
@@ -80,5 +81,6 @@ export default function useToggleFavorite() {
   return {
     toggleFavorite: mutation.mutate,
     isUpdating: mutation.isPending,
+    error: mutation.error,
   };
 }
