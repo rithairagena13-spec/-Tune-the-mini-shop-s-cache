@@ -1,4 +1,6 @@
 
+import { favoriteOverrides } from "./favorites";
+
 const BASE_URL = "https://dummyjson.com/products";
 
 export async function getProducts() {
@@ -12,7 +14,10 @@ export async function getProducts() {
 
   return {
     ...data,
-    products: [...data.products].reverse(),
+    products: [...data.products].reverse().map((product) => ({
+      ...product,
+      isFavorite: favoriteOverrides.get(product.id) ?? false,
+    })),
   };
 }
 
@@ -23,5 +28,10 @@ export async function getProduct(id) {
     throw new Error("Unable to load product details.");
   }
 
-  return response.json();
+  const product = await response.json();
+
+  return {
+    ...product,
+    isFavorite: favoriteOverrides.get(product.id) ?? false,
+  };
 }
