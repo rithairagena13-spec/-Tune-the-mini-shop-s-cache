@@ -8,7 +8,12 @@ export async function getProducts() {
     throw new Error("Unable to load products. Please try again.");
   }
 
-  return response.json();
+  const data = await response.json();
+
+  return {
+    ...data,
+    products: [...data.products].reverse(),
+  };
 }
 
 export async function getProduct(id) {
