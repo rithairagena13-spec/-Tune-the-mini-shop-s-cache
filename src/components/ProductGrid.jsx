@@ -3,7 +3,6 @@ import ProductCard from "./ProductCard";
 
 export default function ProductGrid({
   products,
-  favorites,
   onToggleFavorite,
   onSelectProduct,
 }) {
