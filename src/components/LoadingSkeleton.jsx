@@ -5,17 +5,17 @@ export default function LoadingSkeleton() {
       {Array.from({ length: 8 }).map((_, index) => (
         <div
           key={index}
-          className="animate-pulse overflow-hidden rounded-2xl border border-[#EAE4E8] bg-white"
+          className="animate-pulse overflow-hidden rounded-2xl border border-[#E8DED1] bg-[#FFFDF9]"
         >
-          <div className="h-56 bg-[#F0EAF0]" />
+          <div className="h-56 bg-[#F0E7DC]" />
 
           <div className="space-y-4 p-5">
-            <div className="h-5 w-3/4 rounded bg-[#EAE4E8]" />
-            <div className="h-4 w-1/3 rounded bg-[#F0EAF0]" />
+            <div className="h-5 w-3/4 rounded bg-[#E8DED1]" />
+            <div className="h-4 w-1/3 rounded bg-[#F0E7DC]" />
 
-            <div className="flex items-center justify-between border-t border-[#F0EAF0] pt-4">
-              <div className="h-6 w-20 rounded bg-[#EAE4E8]" />
-              <div className="h-10 w-24 rounded-xl bg-[#F0EAF0]" />
+            <div className="flex items-center justify-between border-t border-[#EEE5DB] pt-4">
+              <div className="h-6 w-20 rounded bg-[#E8DED1]" />
+              <div className="h-10 w-24 rounded-xl bg-[#F0E7DC]" />
             </div>
           </div>
         </div>
@@ -23,3 +23,4 @@ export default function LoadingSkeleton() {
     </div>
   );
 }
+
